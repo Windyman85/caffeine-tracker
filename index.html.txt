@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caffeine Tracker</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<h1>☕ Caffeine Tracker</h1>
+<div class="card">
+<h2>Add Drink</h2>
+<div class="drink-grid">
+<button onclick="addDrink('Espresso',63)">Espresso<br>63mg</button>
+<button onclick="addDrink('Double Espresso',126)">Double<br>126mg</button>
+<button onclick="addDrink('Americano',95)">Americano<br>95mg</button>
+<button onclick="addDrink('Keurig 12oz',120)">Keurig<br>120mg</button>
+<button onclick="addDrink('Coke 12oz',34)">Coke<br>34mg</button>
+</div>
+</div>
+<div class="card">
+<h2>Today</h2>
+<p id="todayTotal">0 mg</p>
+</div>
+<div class="card">
+<h2>Daily</h2>
+<canvas id="dailyChart"></canvas>
+</div>
+<div class="card">
+<h2>Weekly</h2>
+<canvas id="weeklyChart"></canvas>
+</div>
+<div class="card">
+<h2>Monthly</h2>
+<canvas id="monthlyChart"></canvas>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
+ 

@@ -1,0 +1,118 @@
+let data = JSON.parse(localStorage.getItem("caffeineData")) || [];
+
+function addDrink(name, mg) {
+
+  data.push({
+
+    name: name,
+
+    mg: mg,
+
+    timestamp: new Date()
+
+  });
+
+  localStorage.setItem("caffeineData", JSON.stringify(data));
+
+  updateUI();
+
+}
+
+function updateUI() {
+
+  updateToday();
+
+  renderDaily();
+
+  renderWeekly();
+
+  renderMonthly();
+
+}
+
+function updateToday() {
+
+  const today = new Date().toDateString();
+
+  const total = data
+
+    .filter(d => new Date(d.timestamp).toDateString() === today)
+
+    .reduce((sum, d) => sum + d.mg, 0);
+
+  document.getElementById("todayTotal").innerText = total + " mg";
+
+}
+
+function groupBy(formatFn) {
+
+  const grouped = {};
+
+  data.forEach(d => {
+
+    const key = formatFn(new Date(d.timestamp));
+
+    grouped[key] = (grouped[key] || 0) + d.mg;
+
+  });
+
+  return grouped;
+
+}
+
+function renderChart(id, groupedData) {
+
+  new Chart(document.getElementById(id), {
+
+    type: "line",
+
+    data: {
+
+      labels: Object.keys(groupedData),
+
+      datasets: [{
+
+        label: "Caffeine mg",
+
+        data: Object.values(groupedData)
+
+      }]
+
+    }
+
+  });
+
+}
+
+function renderDaily() {
+
+  renderChart("dailyChart",
+
+    groupBy(d => d.toLocaleDateString()));
+
+}
+
+function renderWeekly() {
+
+  renderChart("weeklyChart",
+
+    groupBy(d => {
+
+      const first = new Date(d.setDate(d.getDate() - d.getDay()));
+
+      return first.toLocaleDateString();
+
+    }));
+
+}
+
+function renderMonthly() {
+
+  renderChart("monthlyChart",
+
+    groupBy(d => d.getFullYear() + "-" + (d.getMonth()+1)));
+
+}
+
+updateUI();
+ 
